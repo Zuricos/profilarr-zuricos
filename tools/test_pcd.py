@@ -25,7 +25,9 @@ class PCDTests(unittest.TestCase):
         self.root = Path(self.temp.name) / "database"
         shutil.copytree(pcd.ROOT, self.root, ignore=shutil.ignore_patterns("__pycache__", ".git", "deps"))
 
-    def exported_operation(self, sql, number=1000001):
+    def exported_operation(self, sql, number=None):
+        if number is None:
+            number = max(pcd.op_number(p) for p in pcd.sql_files(self.root / "ops")) + 1
         file = self.root / f"ops/{number}.zuricos-test-export.sql"
         file.write_text("-- @operation: export\n-- @entity: batch\n-- @name: zuricos test edit\n\n" + sql)
         return file
@@ -44,7 +46,13 @@ class PCDTests(unittest.TestCase):
         return {str(p.relative_to(self.root)): p.read_bytes() for p in self.root.rglob("*") if p.is_file()}
 
     def test_native_base_contains_complete_migration_baseline(self):
-        state = pcd.validated_state(self.root)
+        pcd.validated_state(self.root)
+        db = pcd.schema_database(self.root)
+        self.addCleanup(db.close)
+        for file in pcd.sql_files(self.root / "ops"):
+            if pcd.op_number(file) <= pcd.AUTHOR_OP_START:
+                db.executescript(pcd.operation_sql(file))
+        state = pcd.snapshot(db)
         expected = json.loads((self.root / "upstream.json").read_text())["baseline"]
         self.assertEqual(pcd.fingerprints(state), expected)
         self.assertEqual(len(state["quality_profiles"]), 14)
@@ -134,11 +142,11 @@ class PCDTests(unittest.TestCase):
             pcd.validated_state(self.root)
 
     def test_authored_statement_parser_preserves_semicolons_and_quotes(self):
-        self.exported_operation("UPDATE quality_profiles SET description='Someone''s profile; zuricos' "
-                                "WHERE name='[German] Any + Remux [up]';\n" + SCORE_EDIT)
+        exported = self.exported_operation("UPDATE quality_profiles SET description='Someone''s profile; zuricos' "
+                                           "WHERE name='[German] Any + Remux [up]';\n" + SCORE_EDIT)
         trace = {}
         state = pcd.validated_state(self.root, trace=trace)
-        self.assertEqual(list(trace.values()), [1, 1])
+        self.assertEqual([count for (name, _), count in trace.items() if name == exported.name], [1, 1])
         row = next(r for r in state['quality_profiles'] if r['name'] == PROFILE)
         self.assertEqual(row['description'], "Someone's profile; zuricos")
 

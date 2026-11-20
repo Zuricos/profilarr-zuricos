@@ -2,7 +2,7 @@
 
 Profilarr 2.2.0 database derived from [TRaSH PCD's German branch](https://github.com/Dictionarry-Hub/trash-pcd/tree/german). It contains eight Any/FHD × remux × upgrades profiles, six renamed upstream profiles, custom formats and both apps' media settings. Project branding and custom preset names use `zuricos`.
 
-Version 0.2.0 supports **native Profilarr UI authoring**. Existing settings and scores are preserved from the supplied 2026-11-19 snapshot after public-label normalization. `German Surround Audio` is present but unscored; a separate Sonarr surround format is not included.
+Version 0.2.0 supports **native Profilarr UI authoring**. The immutable initial operation preserves the supplied 2026-11-19 snapshot after public-label normalization. A subsequent native author export restores the intended surround preference: `German Surround Audio` +1500 for Radarr and `German Surround Audio (Sonarr)` +1500 for Sonarr in all eight matrix profiles. The database now contains 14 profiles and 142 custom formats; all other configuration is preserved. German must be present and the title or filename must explicitly identify surround channels. Unknown channels stay neutral; the channel tag is not tied to a particular language track.
 
 ## Author locally, publish, consume elsewhere
 
@@ -19,7 +19,7 @@ Edit a profile, format or preset in the local UI, inspect the draft changes, the
 
 Publish or resolve pending drafts before importing upstream changes outside the UI. After a host-side upstream import is published, pull the updated database in local Profilarr before continuing to author. The app's export preflight requires its clone to match the remote branch.
 
-The local author instance does not need any Arr connections. NAS/friend instances link the public PCD and configure their own Arr connections. Verify a local edit/export/reload cycle before migrating production. Never use Cleanup as part of migration.
+The local author instance does not need any Arr connections. NAS/friend instances link the public PCD and configure their own Arr connections. Review the published configuration before migrating production. Never use Cleanup as part of migration.
 
 ## Operation layout
 
@@ -28,7 +28,8 @@ The local author instance does not need any Arr connections. NAS/friend instance
 | `pcd.json` | Database manifest and release version |
 | `ops/1.*.sql` through upstream operation numbers | Unmodified, locked TRaSH SQL |
 | `ops/1000000.zuricos-baseline.sql` | Initial zuricos definitions, as a published base operation |
-| Later `ops/1000001.*.sql`, etc. | Native Profilarr author exports |
+| `ops/1000001.pcd-restore-surround-preference-in-german-matrix-profiles.sql` | Native author export adding the Sonarr surround format and both apps' +1500 scores |
+| Later numbered operations | Subsequent native Profilarr author exports |
 | `upstream.json` | Upstream/schema revisions and hashes; immutable initial configuration fingerprints |
 | `tools/pcd.py` | Offline validation, backup comparison and upstream import |
 | `tools/schema/` | Pinned schema 1.1.0 for offline checks; Profilarr fetches its declared dependency itself |
