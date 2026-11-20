@@ -1,5 +1,8 @@
--- Generated from policy.json by tools/pcd.py build. Edit policy.json, then rebuild.
--- Applied after all upstream ops. No runtime state or credentials belong here.
+-- @operation: export
+-- @entity: batch
+-- @name: Initialize zuricos authorable profiles and media settings
+
+-- One-time migration baseline. Future edits are appended by Profilarr as base operations.
 
 DELETE FROM "quality_profile_qualities" WHERE "quality_profile_name" = '[German] Any + Remux [no-up]';
 DELETE FROM "quality_profile_qualities" WHERE "quality_profile_name" = '[German] Any + Remux [up]';

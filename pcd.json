@@ -1,6 +1,6 @@
 {
   "name": "zuricos-german",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "TRaSH German profiles with the zuricos Any/FHD, remux and upgrade matrix; migrated from the supplied Profilarr baseline.",
   "arr_types": [
     "radarr",

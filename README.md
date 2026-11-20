@@ -1,43 +1,61 @@
 # zuricos German PCD
 
-Profilarr 2.2.0 database derived from [TRaSH PCD's German branch](https://github.com/Dictionarry-Hub/trash-pcd/tree/german). It preserves the supplied configuration: eight Any/FHD × remux × upgrades profiles, six renamed upstream profiles, custom formats and both apps' media settings. Public project branding and custom preset names use `zuricos`. Settings and scores reproduce the supplied 2026-11-19 snapshot; labels and descriptions are normalized to the public name. `German Surround Audio` is present but unscored; a separate Sonarr surround format is not included.
+Profilarr 2.2.0 database derived from [TRaSH PCD's German branch](https://github.com/Dictionarry-Hub/trash-pcd/tree/german). It contains eight Any/FHD × remux × upgrades profiles, six renamed upstream profiles, custom formats and both apps' media settings. Project branding and custom preset names use `zuricos`.
 
-## Source layout
+Version 0.2.0 supports **native Profilarr UI authoring**. Existing settings and scores are preserved from the supplied 2026-11-19 snapshot after public-label normalization. `German Surround Audio` is present but unscored; a separate Sonarr surround format is not included.
+
+## Author locally, publish, consume elsewhere
+
+The workflow is local Profilarr → edit → review/export to GitHub → other Profilarr instances pull the published PCD. Link `https://github.com/Zuricos/profilarr-zuricos`, branch `main`, in the local authoring instance.
+
+For the owner/editor:
+
+- Supply a GitHub token in the local database's **Personal Access Token** field. Scope it to this repository with **Contents: read and write**. Keep it only in private Profilarr configuration, outside this Git repository.
+- Set **Git Author Name** and **Git Author Email** to the public identity for exported commits. A GitHub noreply address can be used.
+- Set **Local Ops Only: off**, so edits become publishable base drafts.
+- Start with **Sync Strategy: Manual (no auto-sync)** and **Auto Pull: off** while verifying the author workflow.
+
+Edit a profile, format or preset in the local UI, inspect the draft changes, then use the database's Changes export flow to commit/push them. Profilarr works in its own private clone; linking the repository is necessary even for an editor. It does not directly edit a separate host checkout/submodule. The GitHub token and identity enable authoring; a public consumer needs no GitHub token.
+
+Publish or resolve pending drafts before importing upstream changes outside the UI. After a host-side upstream import is published, pull the updated database in local Profilarr before continuing to author. The app's export preflight requires its clone to match the remote branch.
+
+The local author instance does not need any Arr connections. NAS/friend instances link the public PCD and configure their own Arr connections. Verify a local edit/export/reload cycle before migrating production. Never use Cleanup as part of migration.
+
+## Operation layout
 
 | Path | Role |
 | --- | --- |
-| `pcd.json` | Profilarr manifest; release version belongs to this database |
-| `ops/` | Unmodified upstream TRaSH SQL |
-| `policy.json` | Editable customizations, grouped by entity and configuration table |
-| `tweaks/0.zuricos.sql` | Generated policy, applied after every upstream operation |
-| `upstream.json` | Exact upstream/schema revisions, SQL hashes and configuration fingerprints |
-| `tools/pcd.py` | Build, validate, compare a private backup, import upstream updates |
-| `tools/schema/` | Pinned schema 1.1.0 for offline validation; Profilarr fetches its declared dependency itself |
+| `pcd.json` | Database manifest and release version |
+| `ops/1.*.sql` through upstream operation numbers | Unmodified, locked TRaSH SQL |
+| `ops/1000000.zuricos-baseline.sql` | Initial zuricos definitions, as a published base operation |
+| Later `ops/1000001.*.sql`, etc. | Native Profilarr author exports |
+| `upstream.json` | Upstream/schema revisions and hashes; immutable initial configuration fingerprints |
+| `tools/pcd.py` | Offline validation, backup comparison and upstream import |
+| `tools/schema/` | Pinned schema 1.1.0 for offline checks; Profilarr fetches its declared dependency itself |
 
-Runtime databases, accounts, API keys, backup archives and `.git` metadata from the original instance are excluded. Configure Arr connections separately in each Profilarr installation.
+The reserved author range keeps ordinary new upstream operations before the zuricos baseline and subsequent native edits. Profilarr finds the highest committed operation number and exports the next one. There is no generated policy file or tweak overlay after author drafts. The old `build` command fails explicitly to prevent it from overwriting UI-authored changes.
 
-## Edit on the host
+Keep the initial zuricos operation unchanged. Its SQL captures the migration baseline; future changes are appended as author operations. Runtime databases, credentials, private label maps and backup archives stay outside this repository.
 
-Use Python 3.14, standard library only. **Mac — this PCD directory** (`homelab/profilarr/database/`, or the root of a standalone checkout):
+## Check the source
+
+Python 3.14, standard library only. **Mac — this PCD directory**:
 
 ```sh
 # Mac
-python3.14 -B tools/pcd.py build
 python3.14 -B tools/pcd.py validate
 python3.14 -B -m unittest discover -s tools -p 'test_*.py'
 ```
 
-Edit `policy.json`, then run those commands. For a score, find the profile under `tables.quality_profile_custom_formats.entities`, then edit the row's `score` for the intended custom format and `arr_type`. Conditions, naming, delay profiles and size definitions have their own table sections. Keep `ops/` unchanged; its hashes protect the upstream copy. Do not edit the generated SQL independently.
+`validate --baseline` compares every semantic configuration table with the initial snapshot. Deliberate author edits can differ from that historical baseline. `compare-backup` compares against a sanitized private backup; `--replacements /path/to/private-label-map.json` normalizes private labels for comparison only. The map stays outside the public repository. Comparisons exclude internal IDs and timestamps.
 
-Each owned entity contains its complete desired rows, including its child rows. An empty list removes that entity. Unowned upstream entities continue to follow upstream. Named parent rows are upserted so their references survive; owned child collections are replaced in dependency order. Rows use names rather than transient SQLite IDs.
+Tests cover base-draft editing, native export/reload, preservation of UI operations during upstream imports and failure-before-write behavior. The actual authenticated UI publication cycle still requires the owner's token and export action.
 
-`validate --baseline` additionally checks the fingerprints of the captured public configuration; deliberate policy edits will make that comparison fail. `compare-backup` checks the complete PCD configuration against a sanitized private backup without copying app tables into the source. If a private backup uses different project labels, pass `--replacements /path/to/private-label-map.json`, a JSON object mapping source strings to public labels. The map stays outside this repository; normalization affects comparison only. Configuration fingerprints exclude internal row IDs and timestamps.
-
-Rollback: restore the previous `policy.json` and generated SQL from Git, then validate. Source changes reach an application only after publication, pull and sync.
+Rollback: use the previous published PCD commit. Rolling back source alone does not undo settings already synced into an Arr application.
 
 ## Import upstream updates
 
-In the homelab layout, keep a separate upstream checkout at ignored `profilarr/upstream-checkout/`. **Mac — homelab repo root**, first update:
+Maintain a separate clean checkout of the upstream `german` branch. **Mac — homelab repo root**, on first use:
 
 ```sh
 # Mac
@@ -45,24 +63,20 @@ git clone --branch german https://github.com/Dictionarry-Hub/trash-pcd.git profi
 python3.14 -B profilarr/database/tools/pcd.py sync-upstream profilarr/upstream-checkout
 ```
 
-For later updates, replace the clone command with `git -C profilarr/upstream-checkout pull --ff-only`. A standalone PCD checkout can use any separate clean upstream checkout and `python3.14 -B tools/pcd.py sync-upstream /path/to/checkout`.
+On later updates, pull that checkout with `git -C profilarr/upstream-checkout pull --ff-only`, then rerun the importer. A standalone PCD checkout can use `python3.14 -B tools/pcd.py sync-upstream /path/to/upstream`.
 
-The importer requires branch `german` and a clean working tree. It compiles a candidate with our policy, checks every owned entity and foreign key, then replaces the upstream SQL and records its commit. Missing references or a schema dependency change abort before the source is changed. It prints which configuration tables changed. It does not publish or update a running app.
+The importer validates a full candidate before replacing upstream source. It preserves every authored operation byte for byte, checks the pinned schema and rejects rewritten upstream history or namespace collisions. Compilation failures and newly skipped value-guarded author statements stop the import for manual review. This is conservative conflict detection; review the upstream diff before publishing. Definitions that are not customized follow upstream; owned profile choices and scores remain explicit author decisions.
 
-Definitions and regexes that we do not own follow upstream. Scores and quality groups inside our copied profiles remain our explicit policy; upstream score changes do not automatically rebase those copies. Review the upstream diff and update policy deliberately when needed. Review `git diff`, rerun validation/tests, and bump this database's `pcd.json` release version before committing and publishing.
+The initial baseline fingerprints remain historical and are not silently replaced by a new upstream result. Review the changed tables, validate/tests, and bump `pcd.json`'s version before committing/pushing a host-side import. Then pull the published result into the authoring instance. Exporting native UI changes does not require running this helper or updating upstream hashes.
 
-Rollback: restore the previous `ops/` and `upstream.json` together from Git, then validate.
+Rollback: restore the previous upstream SQL and `upstream.json` together, preserving authored operations, then validate.
 
-## Repository and consumption
+## Homelab submodule
 
-Add `https://github.com/Zuricos/profilarr-zuricos`, branch `main`, as a database in Profilarr. The repository has `pcd.json` at its root. Reading the public database needs no GitHub token; each user configures their own Arr connections separately.
+This repository can be used independently or as a submodule at `profilarr/database/`. Keep local Compose/runtime/backups outside it. The parent repository pins a specific public commit.
 
-This repository can be used alone or included in a private homelab as a Git submodule at `profilarr/database/`. Keep the local Docker Compose file and private runtime/backup directories outside the submodule. The parent repository pins a specific public commit; it does not automatically follow every public change.
-
-When working through that submodule, commit and push PCD edits in this repository first. Then stage the updated `profilarr/database` commit pointer in homelab and commit/push homelab separately. Fresh homelab checkouts use `git submodule update --init --recursive` to load the pinned source. Source changes still use the same build/validation/update commands above.
-
-Verify the source in the local instance first. For the first NAS migration, retain backups, disable automatic app sync, preview selections, and verify Radarr and Sonarr separately. Never use Cleanup. A Git rollback alone does not undo an Arr sync; restore/resync the previous verified definitions for the affected app.
+After local Profilarr publishes, update the host submodule checkout to that published commit, validate it, then commit/push the new pointer in homelab. On a fresh checkout, submodules can be detached at their recorded commit; switch to `main` before pulling that branch. Use `git submodule update --init --recursive` to restore the recorded pin. A homelab pointer commit does not itself publish source changes.
 
 ## Attribution
 
-Original configurations: [TRaSH Guides](https://trash-guides.info). PCD conversion and schema: [Dictionarry](https://github.com/Dictionarry-Hub). Original upstream credits are retained in [UPSTREAM.md](UPSTREAM.md); source revisions are in `upstream.json`. TRaSH's MIT license is in `LICENSE`, and the schema's MIT license is in `tools/schema/LICENSE.txt`.
+Original configurations: [TRaSH Guides](https://trash-guides.info). PCD conversion and schema: [Dictionarry](https://github.com/Dictionarry-Hub). Original credits are retained in [UPSTREAM.md](UPSTREAM.md); exact revisions are in `upstream.json`. TRaSH's MIT license is in `LICENSE`, and the schema's MIT license is in `tools/schema/LICENSE.txt`.

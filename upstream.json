@@ -256,5 +256,10 @@
     "Supplied 2026-11-19 backup; profile surround bonuses are zero and the Sonarr-specific surround format is absent. Reconcile homelab task #95 before production sync.",
     "Public project labels, preset names, descriptions and generated filenames use zuricos. All settings match the supplied snapshot after label normalization; the private label map is not distributed."
   ],
-  "public_brand": "zuricos"
+  "public_brand": "zuricos",
+  "authoring": {
+    "first_op_number": 1000000,
+    "bootstrap_operation": "1000000.zuricos-baseline.sql",
+    "bootstrap_sha256": "3b4e0673db278c229bf37b4723678a7c664da9eea198ad30ae2936ce3756d1ac"
+  }
 }
