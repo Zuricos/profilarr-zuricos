@@ -1,0 +1,7 @@
+deps/
+__pycache__/
+*.env
+*.secrets
+/config/
+/incoming/
+/upstream-checkout/

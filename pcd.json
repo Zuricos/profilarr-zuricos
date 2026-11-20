@@ -1,0 +1,39 @@
+{
+  "name": "zuricos-german",
+  "version": "0.1.0",
+  "description": "TRaSH German profiles with the zuricos Any/FHD, remux and upgrade matrix; migrated from the supplied Profilarr baseline.",
+  "arr_types": [
+    "radarr",
+    "sonarr"
+  ],
+  "dependencies": {
+    "https://github.com/Dictionarry-Hub/schema": "1.1.0"
+  },
+  "authors": [
+    {
+      "name": "TRaSH"
+    },
+    {
+      "name": "Dictionarry Team"
+    },
+    {
+      "name": "zuricos"
+    }
+  ],
+  "license": "MIT",
+  "repository": "https://github.com/Zuricos/profilarr-zuricos",
+  "tags": [
+    "trash",
+    "guides",
+    "quality",
+    "custom-formats",
+    "profiles"
+  ],
+  "links": {
+    "homepage": "https://trash-guides.info",
+    "issues": "https://github.com/Zuricos/profilarr-zuricos/issues"
+  },
+  "profilarr": {
+    "minimum_version": "2.2.0"
+  }
+}

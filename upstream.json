@@ -1,0 +1,260 @@
+{
+  "repository": "https://github.com/Dictionarry-Hub/trash-pcd",
+  "branch": "german",
+  "commit": "9c84c9b6bfdea9927f4301e59fb0f21c7e725252",
+  "version": "1.0.23",
+  "schema": {
+    "repository": "https://github.com/Dictionarry-Hub/schema",
+    "version": "1.1.0",
+    "commit": "e1c2bd73d7003f254ad135eeefbbed7b47f095b1",
+    "ops_sha256": {
+      "0.schema.sql": "1658b02741f7cdd9358f828bebe693ffc222211d3f13b8af02e4fb431755d0de",
+      "1.languages.sql": "b2cb29ee82c40585bae7c308a1da1683faabd5f7a2758b3904dcac3cace062e5",
+      "2.qualities.sql": "399b99295f2def676c61064496f793e0be71531108c3febfe039607034148c5e",
+      "3.quality-group-member-position.sql": "8a1cc4a55adc62caed9d2acc69f0d684deae942847f6984732f70d2fc23d4b0b"
+    }
+  },
+  "ops_sha256": {
+    "1.initial.sql": "121beff3526b6db556178d6872f1fa3968689b378050692d2861d339e0ac2f8f",
+    "2.update-audio-format-cf-tag-and-conditions.sql": "1d2361b3c227ad641407f4f9653e7512041c4cda35ef2e70efbfc5cbb7567471",
+    "3.update-hdr-formats-cf-and-conditions.sql": "6e52d4c367aa3869c66ed28029ecd479b52eb244073ce5a12d54baae825352de",
+    "4.update-unwanted-cf-tag-and-conditions.sql": "4b2bea1c78ac4383da5c7d3c3c8bbf3553f5a16fceda59d09f21ddc8f79ef428",
+    "5.update-miscellaneous-cf-tag-and-conditions.sql": "f235a00854f5f3b859c1038c66e03dc0d9291e7258a7df60820978f605dbc4cc",
+    "6.update-general-streaming-service-cf-tag-and-conditions.sql": "4ebd05bdaaf13b28e0626815980d54397be109b3a04f431441898de32d1640f0",
+    "7.update-hq-release-groups-cf-tag-and-conditions.sql": "5a66a4a8da20a8de02cd4f3f6768cdc448c0075d72c4cf0318a17411ee0d2829",
+    "8.update-german-miscellaneous-cf-tag-and-conditions.sql": "332340a2f86f7a7e2ff90ad538cac28b7a5688fc53e65f116dc823a19e9dcb39",
+    "9.update-language-profile-cf-tag-and-conditions.sql": "1691f298851378daaf0e051d53e9c005a25f343c7715d2e093f850eb58a62887",
+    "10.update-language-profiles-cf-tag-and-conditions.sql": "d2499cd924b435861088da0abd94a1d4fa6ced7d22d118e537aa7116775a026e",
+    "11.update-german-source-groups-cf-tag-and-conditions.sql": "8a820f4f35d5994b4cab3555fdb325c6f7b97911c91e698b428b6c96655406e1",
+    "12.update-german-hd-bluray-web.sql": "f4eb52574f353d2d8b162529c1cbada9a1bf239a0a052ed7734631055f4c4005",
+    "13.create-audio-channel-cfs.sql": "b29a8f79a481a729bcc1431e1eb8055a89dd61f8ad1bf6ed0115ae3cc873b0d1",
+    "14.create-hdr-formats.sql": "55a088a687bd146848b10259e17d177cc447334dcc3b2d4fc65ba8a55ff6cd05",
+    "15.create-hdr-optional.sql": "f63e51b22b9b5e398a10baa76b2c4bddaa3fc7d5077a621d7daa35af9db36396",
+    "16.create-streaming-services-hd-uhd-boost-optional-cfs.sql": "4f43a22069931b75658d7648a20a7050b1a07b8a8744b4700d3156fe2a016ce3",
+    "17.create-movie-series-version-cfs.sql": "e704b42331831679be3ea52b155385f86b7d7c56eb75ca2d73770d16d0a260bc",
+    "18.update-repacks-proper-required-tags.sql": "dda04c9a4bbb5064dacc05d008748e86d8c6cbf2748a5455ccf2215f185e64d4",
+    "19.update-golden-rule-optional-tags.sql": "8970ed6636d90a3446ca6b79583e6beca840b5c1b5ef909e565c25cf43d9257c",
+    "20.update-resolution-optional-tags.sql": "6071ee1caa486e1d493d80066ac5b156be08cebf187d72075c38886b84bc975d",
+    "21.create-accessibility-optional-cfs.sql": "350186aeb2860d724e7c51dca731fc293eb67eaeaa76e744046461257367f84e",
+    "22.create-unwanted-formats.sql": "29a84216dd4728289d98c5bc605a269d983aa3c418621c0460b76b379a8d64d4",
+    "23.create-miscellaneous-optional-cfs.sql": "94a9b5596e0e00ac4904ad511b43df5cdf3943a18de6c5d2ad92056d470aec88",
+    "24.update-default-cfs-for-all-profiles.sql": "4ddc1bb422c0c1edb2ce37470c53027c5cfdcaa7f766eefac09dc594ede85c1d",
+    "25.add-default-media-settings.sql": "ad96eb1425aef6bb9f4b6040924eb77da0a5373e6a280d93668e22a389db28a8",
+    "26.add-default-delay-profile.sql": "f506ef1c02786303d6c213027b9bf009e77dcf059222626b3454895ca12481aa",
+    "27.fix-imax-enhanced-naming.sql": "db2373827e71eee0c1e4437695dfd92af63db5f8d8982210260d2dac93b9a1f3",
+    "28.delete-sqp-quality-definitions.sql": "8e8c12d298d2462e236ccdcd9e812b0056964638a258bae48ea2f9f61b70eeeb",
+    "29.update-quality-definitions-to-exact-minimums.sql": "ae97387bf9e3a132e2537845e30860fabce9f9d26c25d01f2b067f721f70ece2",
+    "30.delete-duplicate-regex.sql": "0f86c37207358268d81eec32f1e104b5c86c26cce326a0bdcfcfa3bb86223c47",
+    "31.move-r-h-to-lq-release-title.sql": "83eab374b44e19767ee133849caf768adff8e9b81f62e3dffa9f16d457d8f433",
+    "32.add-rlsgrp-madsky-to-web-tier-01.sql": "c5a1c38945c64685bfbf27860eadcefb0dd314c2a08128805f2fc4e764082218",
+    "33.add-rlsgrp-cypher-mlh-and-xiquexique-to-the-bad-dual-groups.sql": "9f80d948ffb2a4670b20a8ae2a5fbe04fbde8c42c946374484d7705f871d64e7",
+    "34.add-sonarr-side-of-black-and-white-cf.sql": "afd4716fd8f03a68fd286501fe8b60e7ec69c08ed7dff96299bad2021daa6b59",
+    "35.change-naming-scheme-from-series-titleyear-to-series-cleanti.sql": "70953025871d534dad2ae90e89b72c735d83cf5c341d371f7dd2187bbc756463",
+    "36.fix-naming.sql": "1b59adbae8ed64f3ba0ab06d6f392bd4a21a8bbb54e87a26afbf27c2d7e09fe9",
+    "37.update-2-0-stereo-and-7-1-surround-regex.sql": "642c44ef829925e0c6b1de7fd7f617c60071138a9e0dfdbb709a9ddea8ee641d",
+    "38.add-c76-to-bad-dual-groups.sql": "dee77a32079a96eed46a132dd8d1fd580fa83a3019c72236121aa1974288521e",
+    "39.add-rbb-to-lq.sql": "a52ad6d66b13cb12fdbcbba8aa123abbffd6dc7be5b123041fb27f206d6f3a98",
+    "40.fix-sbr-drift.sql": "cd7a499b0be476cdcd27ec113da106f5933c4988487b77d558f519efe7f2e3b7",
+    "41.fix-drift-issues.sql": "35056573db55cf999bbaa988234e4755aeed4cf281f218f1454d557a34d187ca",
+    "42.change-playweb-regex-to-account-for-duplicate-drift.sql": "ca1f34ae7738332600d5d9664b72fded32d8ec4b0e5d97b7379886b258960453",
+    "43.add-release-groups-to-german-cfs.sql": "dcf174a3d1a9517cdb23ccc1a51f9d85b31059be0b77ef1d7e2e8037e6d1a70d",
+    "44.change-hdr-to-hdr10-to-resolve-database-priority-drift-issue.sql": "1bef1f1eccd3b4c44a2bac87609eff840a1b497053aa74748b4f2db7869824c0",
+    "45.add-release-group-hidt-to-uhd-bluray-tier-02.sql": "28f0c95c05fc262b8d6d2dc0b3d715be4df4bb539c258af0e0151613093e8c02",
+    "46.add-release-groups-fs-syncup-and-cleanup-to-lq.sql": "6b6bf893bc2dea5cafe7dd003ee96effe563de9d847b3c5a4f73a1650660a055",
+    "47.update-profile-defaults.sql": "31ca9fde996e6676f25e27a510dd395588d0f41ef23e351c60185fdeb4967ffa",
+    "48.drift-fixes.sql": "978830d5a49f1bd72081ef444d750b80a2efe583b85df281615c9e5b319bb2ff",
+    "49.more-radarr-side-drift-fixes.sql": "3f386ad64439d72009fdfb80a1cd306fd05ad07cb9fcc448a2ccb2a355f759fe",
+    "50.sonarr-side-drift-fixes.sql": "7425f653726ba45b96b7bd815fdff1a08403a5a714888c43b8f4fc94f3244bad",
+    "51.more-drift-fixes.sql": "2158301982d5cfc510645e64519e29107a1d2eec9b5e9b43b9485402a74381b2",
+    "52.change-sdr-name-to-prevent-drift-issues.sql": "6c0f2a85d94ac5b17a6f844db7a522fc55beec93a473bf5f0f48af7b33f374ed",
+    "53.add-rlsgrp-randombytes-to-uhd-bluray-tier-02.sql": "252a00d6ea39749547947438908c6d19e036d68e4a6af472557cde1cfe0440bd",
+    "54.move-atelier-from-remux-tier-02-to-remux-tier-01-2844.sql": "ea2beee94b8d3ae0db139d83a94877f33035289414120280a2b01cf9efabce76",
+    "55.fix-truehd-atmos-and-truehd.sql": "355e534ce097934fbba93af89fa104530457e5b548412c5b61db04d53d446d9f",
+    "56.add-3l-to-truehd-exceptions-add-oldt-to-bad-dual-groups.sql": "8b7cd3aad6713d1a61f37d8a00d73d9cb10c52588e37d948968df08d93b5928e",
+    "57.fix-evo-and-pirates-in-lq.sql": "ab6128b3897cfd7b66a20b13bdb06d449b42be8d1606ab67220b6fcaff61abad",
+    "58.fix-remux-negation-for-hd-bluray-tiers.sql": "7c444d672f9221888fea82de2cdf75e4ff5221a5d47a707ddf171e3627e8f1e7",
+    "59.fix-german-bluray-tier-03.sql": "f562a822ac7dadba1b538de3e6a486aef720688f67f24ecf19f71713e34d6499",
+    "60.fix-2-0-stereo-and-7-1-surround.sql": "390cc75da50c0b1c402d3314c91121049fdaf6b4ba47a19c83f43a4961727d69",
+    "61.fix-hulu-score.sql": "29f2d07252572f23e4ca61704dc3482138cd108964e78103f7dd9d80d19d7e8d",
+    "62.move-atelier-to-tier-01.sql": "4e2e223926dc78e1126ed488d8a0f7b8ed5a84127779c0b5a25db9d4e06311cc",
+    "63.seperate-playweb.sql": "ec4974ab25a9bf11f2101e7647e64b4a92ac245f5ce266e5edf9b53fef280572",
+    "64.update-german-lq.sql": "f2c4b726c682bad8ad434b22f9479b7ea8a3253d96b083b56c1c8e66d7990e8f",
+    "65.update-lq-release-title.sql": "ade921ed51b6d3a6ff50bd0b3276b86f4b3669ea0c3104660529195308bb0931",
+    "66.fix-black-and-white-edition-cfs.sql": "432dd9e6e175b3148b2f247eeb61a6f7f521c0ddd68aeb3138cd89355747d680",
+    "67.enable-rename-for-sonarr-side-bw.sql": "ee843836be56be6171e2b7590a052f7b43b890e075b6a50e37c059730e8f06ae",
+    "68.fix-german-bluray-tier-03.sql": "08743e1f173c6f6edad7dec40f69c61965c2ecca3b80965693571e3013658c2a",
+    "69.multi-rename-on.sql": "2aa7408c635f5905c39eac64a2dbb90fc103a4462967f6793fd168fe1c338f9c",
+    "70.season-pack-required-off.sql": "4fb6fc4b44130ba0b6b26b3be8f25037fec35e9e0e463c95b3f5bbe122225e6a",
+    "71.add-toto-to-german-bluray-web-tier-02.sql": "108db2ab99090b64da4b20c53a624ceed807523a45a855ca2ac86a9a49113004",
+    "72.remove-720p-from-br-disk.sql": "3beb2c919d9df2fa2fcca0de84ecf9cf1357a5af1b708e9d5249733d64294ff6",
+    "73.remove-hhweb-from-web-tier-03.sql": "a1ee31f6aa2c825b6ab257ab29248a68225c51d7fbd573f7aa8061f61cfc521e",
+    "74.fix-hulu-sonarr-scoring.sql": "6dff56850bb64ef12f5c88b3e7c867b724a5f8879528c4328591ab193937c53c",
+    "75.fix-hulu.sql": "4a8c62f0d831849723f857d8af6ad4d9000edbb4dc00eb212c42fad766136666",
+    "76.add-126811-to-lq.sql": "0a8a8017187c138f1f93e551601f6660e9c87de114095bce182329ba4d07bb30",
+    "77.missing-language-selection.sql": "d521673456f531eab4314d4db4e9439d3ed14db4a98b618773277596d5125ecf",
+    "78.add-sicfoi-cm4v-to-lq-release-title.sql": "ab18a95a3994e1399dc79be3733246b02c27aeb330b2481ffdca44c03bc84748",
+    "79.add-rlsgrp-sumvision-to-generated-dynamic-hdr.sql": "d8f494e899f96a2302919dcbce6213bc9bdb92e228e5ba0110a889997a4b407c",
+    "80.remove-sonarr-side-for-3d-cf.sql": "3bef76208e25d4317cc30803a6d727811ae19f3d46e1a784608e502bb48a36ab",
+    "81.remove-sonarr-side-for-bcore.sql": "a963688c30f502f580318408352b99e56eae1249ff90c3a84ee8c6a9f6bd8a73",
+    "82.fix-hdr10-naming.sql": "be95ca3fd49bf2deed722c2ab219a63b6031f24c8c2278692f29f66b75916600",
+    "83.add-new-custom-format-imf-to-general-streaming-services.sql": "7b48874de7769017cc0e0464c3ac262d2619f4f7dce30ea055f5fb3109ed628f",
+    "84.fix-imf.sql": "816e5495c26af83b37506d87fb80ab2f8e1c3e360e7fba67e405731ba61a0e7c",
+    "85.change-imf-condition-name-to-match-upstream.sql": "b6904ce8125f1c9f697cdaf2454a1da9fb58e7ee02b717b240243c6fa1374dc5",
+    "86.delete-unused-regex.sql": "0bd5ddd70406052034c9d6935c4a89d9e97df5115b4c5ad843d7f13c62a50230",
+    "87.fix-socfoi-cm4v-regex.sql": "c8f5cde28eca929def309a057751976951a6cd7c368459aabbe844ea68166372",
+    "88.update-hds-regex.sql": "bf9fbf40496f21945336d3a02285ac7042826006a04b8fdd9170113e8f69b809",
+    "89.update-upscaled-regex.sql": "a827d6dd4fc2d1aee7ea56eafd0f5a04e537144d6f9218b293b3dd568d302409",
+    "90.update-3d-regex.sql": "5f49b427f7de82f672aaea4548160546be26bdda560a99b6948852a2df176bcd",
+    "91.add-plex-edition-alternative-naming.sql": "d0b31c9892550adfef09163bb45db5b714cac11f2656946a9833d40e4ac587c1",
+    "92.update-default-naming-to-standard.sql": "e779e277398e71189f77c8b4f890c45f1fc6e7df74fdb07335d06502187dd22e",
+    "93.fix-smart-replace.sql": "7e3a5536164e0d38419998e39f7e350f46eeb0f06256bfefee868edd611bf238",
+    "94.move-florix-to-german-web-tier-03.sql": "f5b0a3728b37ab7510db8d316a346d857e032750f51cc006058ca898e6705107"
+  },
+  "baseline": {
+    "condition_indexer_flags": {
+      "rows": 2,
+      "sha256": "30aac40a1d514b5a9f1023e86096fbb89728df9e7a7921dfe0e8404827a40b84"
+    },
+    "condition_languages": {
+      "rows": 13,
+      "sha256": "7a6575396604726ee811ac5ff21616f1b5050814779879b616a96c52369784fc"
+    },
+    "condition_patterns": {
+      "rows": 876,
+      "sha256": "f0e9394fbc650cf68dbf1303e273ff5e241352f1662a619169330340f03bc719"
+    },
+    "condition_quality_modifiers": {
+      "rows": 18,
+      "sha256": "bf5357fa0b683be10222041408e474711bc60ade61f8e2fb3b40a3529b6388c2"
+    },
+    "condition_release_types": {
+      "rows": 3,
+      "sha256": "b0ffc70740de929494b7c20afc0ccefec9cced46bcd81450f0e707053ce10947"
+    },
+    "condition_resolutions": {
+      "rows": 19,
+      "sha256": "e297a35a8e24b53e9d8da6308a4211df7f90c85b20fc4de24a4cbf548ae2f5b9"
+    },
+    "condition_sizes": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "condition_sources": {
+      "rows": 91,
+      "sha256": "6ecd0a25a76a916875e01e1627bdaa19c0d766d2497f0e3e3e6b8a8720160694"
+    },
+    "condition_years": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "custom_format_conditions": {
+      "rows": 1022,
+      "sha256": "1061bef97d9b538e9bacc15e9f7293287ae9a0c35c051fa10a60a8d83b630c1f"
+    },
+    "custom_format_tags": {
+      "rows": 140,
+      "sha256": "afe2b9a5159334151a5854f5f1ef16129c5bc8463f65bbffbcb267890d2d2eca"
+    },
+    "custom_format_tests": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "custom_formats": {
+      "rows": 141,
+      "sha256": "7a39d2897de188abaaadceb9134b364f6898197a707fd9f7ef7fa07ea7fa0b9f"
+    },
+    "delay_profiles": {
+      "rows": 2,
+      "sha256": "85163519477cc551b53896b182b7bb3974a9fd1746643d604964949596332d39"
+    },
+    "languages": {
+      "rows": 63,
+      "sha256": "b5e2187be9c68de940db12346506ea24e49b8549968bb102f6aa414868b39b50"
+    },
+    "qualities": {
+      "rows": 31,
+      "sha256": "8ea08ddd60dcb6b52031eb939601fc0ef5d0ec50543ae8688d0479a0997e9deb"
+    },
+    "quality_api_mappings": {
+      "rows": 52,
+      "sha256": "342d59c692c989cb9441fc5478ac5fb12d2b27c26ad376cb9ce080f454635890"
+    },
+    "quality_group_members": {
+      "rows": 139,
+      "sha256": "4d394e9f17e70df96805aa525d41f832d45b607db89d15709a76fec1970a7e58"
+    },
+    "quality_groups": {
+      "rows": 37,
+      "sha256": "40adfaaa5d04dcc79bb5e47c455b91028d85b8627bc61e616cd9f49dc425525d"
+    },
+    "quality_profile_custom_formats": {
+      "rows": 1726,
+      "sha256": "3a797ccc29d4496526c5a29883887e626b4c034165ee28521d6e05048a0ce858"
+    },
+    "quality_profile_languages": {
+      "rows": 14,
+      "sha256": "51d99588fcee4d3606c46711291fb2c84027d49a9ca07200fb92ed761e157a4a"
+    },
+    "quality_profile_qualities": {
+      "rows": 323,
+      "sha256": "9b09ef110c69f460d11195179d8867e79f68ef8f597fb28c87418e35b28bedc3"
+    },
+    "quality_profile_tags": {
+      "rows": 14,
+      "sha256": "03485acb90b31d225c14b038e8758e7722045b5e790ce8bf91e068cdbd52868a"
+    },
+    "quality_profiles": {
+      "rows": 14,
+      "sha256": "e3012a03bc3064e07fea183b6c2e6878a4b84a634c873d063f3b1c076e277a15"
+    },
+    "radarr_media_settings": {
+      "rows": 2,
+      "sha256": "bed974062c52128359c18939e176f11e082a1e06f8ad2c6335ca138ec0bcf2d1"
+    },
+    "radarr_naming": {
+      "rows": 18,
+      "sha256": "0ca2205f809e1f876faa49d9bcf62d575a0f34b81d44bbb34841a5017feb3e01"
+    },
+    "radarr_quality_definitions": {
+      "rows": 49,
+      "sha256": "92605baed9522bd7921d84746e5bf3090f3161d25499693b159cbd6ed7eafe5e"
+    },
+    "regular_expression_tags": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "regular_expressions": {
+      "rows": 659,
+      "sha256": "9bac4bff1dc210ac7a69f94a3aa3bd266f1957b2ee11e45ebfe70248dad1e24c"
+    },
+    "sonarr_media_settings": {
+      "rows": 2,
+      "sha256": "bed974062c52128359c18939e176f11e082a1e06f8ad2c6335ca138ec0bcf2d1"
+    },
+    "sonarr_naming": {
+      "rows": 9,
+      "sha256": "c0a2dbaf7d32c0354aa61b4944f67dbb03fb4191b501510cad354a431a0c55fc"
+    },
+    "sonarr_quality_definitions": {
+      "rows": 48,
+      "sha256": "b4243cde459b7cedb6bf2aae699cc6f14850cdfafc27def77f6534e60c754f5e"
+    },
+    "tags": {
+      "rows": 23,
+      "sha256": "f5168b3649017f7daf2d3b24ed55b3391ada8aaa89e6b7455d794e0583d64241"
+    },
+    "test_entities": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "test_releases": {
+      "rows": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "baseline_notes": [
+    "Supplied 2026-11-19 backup; profile surround bonuses are zero and the Sonarr-specific surround format is absent. Reconcile homelab task #95 before production sync.",
+    "Public project labels, preset names, descriptions and generated filenames use zuricos. All settings match the supplied snapshot after label normalization; the private label map is not distributed."
+  ],
+  "public_brand": "zuricos"
+}
