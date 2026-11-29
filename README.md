@@ -2,7 +2,7 @@
 
 Profilarr 2.2.0 database derived from [TRaSH PCD's German branch](https://github.com/Dictionarry-Hub/trash-pcd/tree/german). It contains eight Any/FHD × remux × upgrades profiles, six renamed upstream profiles, custom formats and both apps' media settings. Project branding and custom preset names use `zuricos`.
 
-Version 0.2.0 supports **native Profilarr UI authoring**. The immutable initial operation preserves the supplied 2026-11-19 snapshot after public-label normalization. A subsequent native author export restores the intended surround preference: `German Surround Audio` +1500 for Radarr and `German Surround Audio (Sonarr)` +1500 for Sonarr in all eight matrix profiles. The database now contains 14 profiles and 142 custom formats; all other configuration is preserved. German must be present and the title or filename must explicitly identify surround channels. Unknown channels stay neutral; the channel tag is not tied to a particular language track.
+Version 0.2.0 supports **native Profilarr UI authoring**. The immutable initial operation preserves the supplied 2026-11-19 snapshot after public-label normalization. A subsequent native author export restores the intended surround preference: `German Surround Audio` +1500 for Radarr and `German Surround Audio (Sonarr)` +1500 for Sonarr in all eight matrix profiles. A later operation penalises DTS: `DTS (any)` matches any DTS variant in the release title and scores −7000 in all eight matrix profiles for both apps, the five Radarr DTS codec scores are 0, and Sonarr gets the Radarr Atmos scores (TrueHD Atmos +5000, DD+ Atmos and undefined Atmos +3000). Players without a DTS licence then get a non-DTS release whenever one exists. The database now contains 14 profiles and 143 custom formats. German must be present and the title or filename must explicitly identify surround channels. Unknown channels stay neutral; the channel tag is not tied to a particular language track.
 
 ## Author locally, publish, consume elsewhere
 
@@ -29,6 +29,7 @@ The local author instance does not need any Arr connections. NAS/friend instance
 | `ops/1.*.sql` through upstream operation numbers | Unmodified, locked TRaSH SQL |
 | `ops/1000000.zuricos-baseline.sql` | Initial zuricos definitions, as a published base operation |
 | `ops/1000001.pcd-restore-surround-preference-in-german-matrix-profiles.sql` | Native author export adding the Sonarr surround format and both apps' +1500 scores |
+| `ops/1000002.pcd-penalise-dts-and-score-atmos-in-sonarr-german-matrix-profiles.sql` | DTS penalty format, Radarr DTS scores to 0, Sonarr Atmos scores |
 | Later numbered operations | Subsequent native Profilarr author exports |
 | `upstream.json` | Upstream/schema revisions and hashes; immutable initial configuration fingerprints |
 | `tools/pcd.py` | Offline validation, backup comparison and upstream import |
